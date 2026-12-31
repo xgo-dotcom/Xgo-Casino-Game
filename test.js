@@ -13,8 +13,8 @@ function near(a, b, tol, name) { ok(Math.abs(a - b) <= tol, name + " (got " + a 
 
 /* files */
 const files = fs.readdirSync(dir).sort();
-eq(files.length, 9, "exactly 9 files");
-for (const f of ["index.html","README.md","test.js","LICENSE","CODEOWNERS","CODE_OF_CONDUCT.md","CONTRIBUTING.md","BRANCH-PROTECTION.md","icon.webp"])
+eq(files.length, 18, "exactly 18 files");
+for (const f of ["index.html","README.md","test.js","LICENSE","PRIVACY.md","CODEOWNERS","CODE_OF_CONDUCT.md","CONTRIBUTING.md","404.html","BRANCH-PROTECTION.md","CHANGELOG.md","icon.webp", ".editorconfig",".gitattributes",".editorconfig",".gitattributes",".gitignore", "SECURITY.md","SUPPORT.md"])
   ok(files.includes(f), "has " + f);
 
 const html = fs.readFileSync(path.join(dir, "index.html"), "utf8");
@@ -26,7 +26,7 @@ eq(icon.slice(8, 12).toString(), "WEBP", "icon is WEBP");
 
 /* embedded icon byte-for-byte, favicon + apple-touch + watermark */
 const uris = html.match(/data:image\/webp;base64,[A-Za-z0-9+/=]+/g) || [];
-eq(uris.length, 15, "embedded webp: icon x3 + 9 symbols + 777 banner + roulette people banner + blackjack people banner");
+eq(uris.length, 16, "embedded webp: icon x3 + 9 symbols + 777 banner + roulette people banner + blackjack people banner + v4 hero");
 eq(uris.filter(u => Buffer.from(u.split(",")[1], "base64").equals(icon)).length, 3,
   "icon embedded 3 times byte-for-byte");
 ok(html.includes('rel="icon"'), "favicon link");
@@ -39,7 +39,7 @@ for (const s of ["v1000.0","A$20/month","By Joel Garland","15.5px","font-size:15
   "How it works — picture guide","AI-generated illustration","not a photograph",
   "radial-gradient","perspective(300px)"])
   ok(html.includes(s), "style/content: " + s);
-ok(html.length > 40000 && html.length < 650000, "index size sane " + html.length);
+ok(html.length > 40000 && html.length < 760000, "index size sane " + html.length);
 
 /* sections + bottom scroll-wheel icons (no left rail) */
 for (const p of ["guide","slots","roulette","blackjack","lobby","odds","responsible","quiz","help"]) {
